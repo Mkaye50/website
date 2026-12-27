@@ -8,6 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap">
 <link rel="stylesheet" href="style.css">
 <script src="https://js.stripe.com/dahlia/stripe.js"></script>
+<style>
+.bit{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:center;background:#fff;border-radius:22px;padding:28px;margin-top:40px}
+.bit img{width:100%;height:auto}
+.bit h2{font-size:36px}
+.bit .stack>*+*{margin-top:14px}
+.bit .tap{display:none}
+@media(max-width:760px){.bit{grid-template-columns:minmax(0,1fr)}.bit img,.bit .scan{display:none}.bit .tap{display:block}}
+</style>
 </head>
 <body>
 <header class="band blue" style="padding-block:28px"><div class="in"><a href="index.html"><img class="logo" src="img/mk-creative-reverse.png" width="200" height="182" alt="MK Creative"></a></div></header>
@@ -16,6 +24,16 @@
 <p>Women's networking morning. Sunday, February 7, 2027, 10:00 am at Nefesh B'Nefesh, Cinema City, Jerusalem. ₪218, VAT included.</p>
 <div id="checkout-form"></div>
 <p id="problem" role="alert" hidden>The payment form didn't load. Refresh the page, or email <a href="mailto:info@michalkaye.com">info@michalkaye.com</a> and I'll sort out your ticket.</p>
+<section class="bit" aria-labelledby="bit-title">
+<img src="img/bit-qr.png" width="846" height="846" alt="QR code to pay Michal Kaye with Bit">
+<div class="stack">
+<h2 id="bit-title">Or pay with Bit</h2>
+<p class="scan">Scan the code with your phone and send ₪218.</p>
+<p class="tap">Open Bit and send ₪218.</p>
+<p>Write your full name and email in the payment note, so I know who the ticket is for.</p>
+<p class="tap"><a class="btn" href="https://www.bitpay.co.il/app/me/E0E5A717-9BC8-1B7B-13BD-516E544DE2F2976F">Pay with Bit</a></p>
+</div>
+</section>
 <script type="module">
 const appearance = {
   theme: 'stripe',

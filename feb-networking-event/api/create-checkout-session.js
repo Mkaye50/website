@@ -46,7 +46,7 @@ module.exports = async (req, res) => {
       automatic_tax: { enabled: false },
       submit_type: 'book',
       tax_id_collection: { enabled: true },
-      name_collection: { business: { enabled: true, optional: true } },
+      name_collection: { business: { enabled: true, optional: false } },
       integration_identifier: 'custom_embedded_web_0003',
       return_url: `${process.env.DOMAIN}/return.html?session_id={CHECKOUT_SESSION_ID}`,
       line_items: [{ price: process.env.STRIPE_PRICE_ID, quantity: 1 }],

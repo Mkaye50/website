@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/tickets.html", "destination": "https://www.michalkaye.com/networking-feb-7/tickets", "permanent": false },
+    { "source": "/", "destination": "https://www.michalkaye.com/networking-feb-7", "permanent": false },
+    { "source": "/index.html", "destination": "https://www.michalkaye.com/networking-feb-7", "permanent": false }
+  ]
+}

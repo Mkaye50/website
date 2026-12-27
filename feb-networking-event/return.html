@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your ticket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band blue" style="padding-block:28px"><div class="in"><a href="index.html"><img class="logo" src="img/michal-kaye-wordmark.png" width="800" height="113" alt="Michal Kaye, Business Growth Coach"></a></div></header>
+<main class="band cream"><div class="in stack" style="max-width:680px">
+<h1 id="title" style="font-size:clamp(40px,6vw,60px)">Checking your payment</h1>
+<p id="text">One second.</p>
+<script type="module">
+const title = document.getElementById('title');
+const text = document.getElementById('text');
+const id = new URLSearchParams(location.search).get('session_id');
+
+try {
+  const response = await fetch(`/api/session-status?session_id=${encodeURIComponent(id ?? '')}`);
+  if (!response.ok) throw new Error(`Status check failed: ${response.status}`);
+  const { status, payment_status: paymentStatus } = await response.json();
+  if (status === 'complete' && paymentStatus === 'paid') {
+    title.textContent = "You're in!";
+    text.textContent = "Sunday, February 7 at Nefesh B'Nefesh, Cinema City, Jerusalem. Doors open at 9:30 and we start at 10:00 sharp. See you there.";
+  } else if (status === 'complete') {
+    title.textContent = 'Your payment is processing';
+    text.textContent = 'It can take a little while. Email info@michalkaye.com if you want me to check it.';
+  } else {
+    title.textContent = "The payment didn't go through";
+    text.innerHTML = 'You can <a href="tickets.html">try again here</a>, or email info@michalkaye.com.';
+  }
+} catch (error) {
+  console.error(error);
+  title.textContent = "I couldn't check your payment";
+  text.textContent = "Please don't pay again yet. Email info@michalkaye.com and I'll look for it.";
+}
+</script>
+</div></main>
+</body>
+</html>
